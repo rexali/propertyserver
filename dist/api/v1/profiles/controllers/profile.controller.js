@@ -45,9 +45,9 @@ class ProfileService {
             console.warn(error);
         }
     }
-    static async createProfile(data) {
+    static async createProfile(profileData) {
         try {
-            return await profile_model_1.default.create(data);
+            return await profile_model_1.default.create(profileData);
         }
         catch (error) {
             console.warn(error);

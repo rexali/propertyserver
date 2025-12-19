@@ -25,6 +25,6 @@ async function createMessageHandler(req, res, next) {
         }
     }
     catch (error) {
-        res.status(500).json({ status: "failure", data: null, message: "Error: " + error });
+        res.status(500).json({ status: "fail", data: null, message: "Error: " + error?.message });
     }
 }

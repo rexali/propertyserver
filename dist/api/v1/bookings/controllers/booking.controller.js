@@ -6,9 +6,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.BookingService = void 0;
 const user_model_1 = __importDefault(require("../../auth/models/user.model"));
 const constants_1 = require("../../../../constants/constants");
-const hostel_model_1 = __importDefault(require("../../hostels/models/hostel.model"));
-const room_model_1 = __importDefault(require("../../rooms/models/room.model"));
 const booking_model_1 = __importDefault(require("../models/booking.model"));
+const property_model_1 = __importDefault(require("../../properties/models/property.model"));
 class BookingService {
     constructor(data) {
         this.data = data;
@@ -25,9 +24,20 @@ class BookingService {
         }
     }
     ;
-    async updateBooking() {
+    static async createBookings(data) {
         try {
-            return await booking_model_1.default.update({ ...this.data }, { where: { id: this.data.id } });
+            return await booking_model_1.default.bulkCreate([
+                ...data,
+            ]);
+        }
+        catch (error) {
+            console.warn(error);
+        }
+    }
+    ;
+    async updateBooking(id) {
+        try {
+            return await booking_model_1.default.update({ ...this.data }, { where: { id } });
         }
         catch (error) {
             console.warn(error);
@@ -36,7 +46,7 @@ class BookingService {
     ;
     static async removeBooking(id) {
         try {
-            return await booking_model_1.default.destroy({ where: { id: id } });
+            return await booking_model_1.default.destroy({ where: { id } });
         }
         catch (error) {
             console.warn(error);
@@ -51,9 +61,8 @@ class BookingService {
                 limit: constants_1.limit,
                 include: [
                     {
-                        model: room_model_1.default,
+                        model: property_model_1.default,
                         required: false,
-                        attributes: ["id", "name", "type", "price", "createdAt"]
                     },
                     {
                         model: user_model_1.default,
@@ -79,9 +88,8 @@ class BookingService {
                 },
                 include: [
                     {
-                        model: room_model_1.default,
+                        model: property_model_1.default,
                         required: false,
-                        attributes: ["id", "name", "type", "price", "createdAt"]
                     },
                     {
                         model: user_model_1.default,
@@ -108,27 +116,15 @@ class BookingService {
                         required: false
                     },
                     {
-                        model: room_model_1.default,
+                        model: property_model_1.default,
                         required: false,
                         include: [
                             {
-                                model: hostel_model_1.default,
-                                required: false,
-                                where: {
-                                    UserId: userId
-                                },
-                                include: [
-                                    {
-                                        model: user_model_1.default,
-                                        attributes: ["id", "username"],
-                                        where: {
-                                            id: userId
-                                        },
-                                    }
-                                ]
-                            },
+                                model: user_model_1.default,
+                                attributes: ["id", "username"],
+                            }
                         ]
-                    }
+                    },
                 ]
             });
         }
@@ -139,7 +135,7 @@ class BookingService {
     ;
     static async getBooking(id) {
         try {
-            return await booking_model_1.default.findOne({ where: { id: id } });
+            return await booking_model_1.default.findOne({ where: { id } });
         }
         catch (error) {
             console.warn(error);
@@ -148,7 +144,7 @@ class BookingService {
     ;
     static async cancelBooking(id) {
         try {
-            return await booking_model_1.default.update({ status: "canceled" }, { where: { id: id } });
+            return await booking_model_1.default.update({ status: "canceled" }, { where: { id } });
         }
         catch (error) {
             console.warn(error);

@@ -1,0 +1,24 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const createFavouriteHandler_1 = require("../handlers/createFavouriteHandler");
+const createFavouritesHandler_1 = require("../handlers/createFavouritesHandler");
+const removeFavouriteHandler_1 = require("../handlers/removeFavouriteHandler");
+const getUserFavouritesHandler_1 = require("../handlers/getUserFavouritesHandler");
+const getAllFavouritesHandler_1 = require("../handlers/getAllFavouritesHandler");
+const clearFavouritesHandler_1 = require("../handlers/clearFavouritesHandler");
+const getProviderUsersFavourites_1 = require("../handlers/getProviderUsersFavourites");
+const isExistingFavouriteHandler_1 = require("../handlers/isExistingFavouriteHandler");
+const favouriteRouter = express_1.default.Router();
+favouriteRouter.post("/", createFavouriteHandler_1.createFavouriteHandler);
+favouriteRouter.post("/many", createFavouritesHandler_1.createFavouritesHandler);
+favouriteRouter.delete("/:favouriteId/users/:userId", removeFavouriteHandler_1.removeFavouriteHandler);
+favouriteRouter.get("/:id", getUserFavouritesHandler_1.getUserFavouritesHandler);
+favouriteRouter.get("/", getAllFavouritesHandler_1.getAllFavouritesHandler);
+favouriteRouter.delete("/users/:userId", clearFavouritesHandler_1.clearFavouritesHandler);
+favouriteRouter.get("/providers/:userId", getProviderUsersFavourites_1.getProviderUsersFavouritesHandler);
+favouriteRouter.get("/users/:userId/property/:propertyId", isExistingFavouriteHandler_1.isExistingFavouriteHandler);
+exports.default = favouriteRouter;

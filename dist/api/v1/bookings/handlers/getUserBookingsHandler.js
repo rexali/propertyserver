@@ -10,8 +10,8 @@ async function getUserBookingsHandler(req, res, next) {
     try {
         const { page } = req.query;
         const userId = req.params.id;
-        const bookingCount = await booking_model_1.default.count({ col: "id" });
-        const bookings = await booking_controller_1.BookingService.getUserBookings(userId, page ?? 1);
+        const bookingCount = await booking_model_1.default.count({ col: "id", where: { UserId: userId } });
+        const bookings = await booking_controller_1.BookingService.getUserBookings(userId, page);
         if (bookings !== null) {
             res.status(200).json({ status: "success", data: { bookings, bookingCount }, message: "Bookings found" });
         }

@@ -6,9 +6,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const sequelize_1 = require("sequelize");
 const config_1 = require("../../../../config");
 const federation_model_1 = __importDefault(require("./federation.model"));
-const hostel_model_1 = __importDefault(require("../../hostels/models/hostel.model"));
-const booking_model_1 = __importDefault(require("../../bookings/models/booking.model"));
 const review_model_1 = __importDefault(require("../../reviews/model/review.model"));
+const property_model_1 = __importDefault(require("../../properties/models/property.model"));
+const message_model_1 = __importDefault(require("../../messages/models/message.model"));
+const notification_model_1 = __importDefault(require("../../notifications/models/notification.model"));
+const booking_model_1 = __importDefault(require("../../bookings/models/booking.model"));
+const profile_model_1 = __importDefault(require("../../profiles/models/profile.model"));
+const cart_model_1 = __importDefault(require("../../carts/models/cart.model"));
 class User extends sequelize_1.Model {
 }
 ;
@@ -47,10 +51,18 @@ User.init({
 });
 User.hasMany(federation_model_1.default);
 federation_model_1.default.belongsTo(User);
-User.hasMany(hostel_model_1.default);
-hostel_model_1.default.belongsTo(User);
-User.hasMany(booking_model_1.default);
-booking_model_1.default.belongsTo(User);
+User.hasMany(property_model_1.default);
+property_model_1.default.belongsTo(User);
 User.hasMany(review_model_1.default);
 review_model_1.default.belongsTo(User);
+User.hasMany(message_model_1.default);
+message_model_1.default.belongsTo(User);
+User.hasMany(notification_model_1.default);
+notification_model_1.default.belongsTo(User);
+User.hasMany(booking_model_1.default);
+booking_model_1.default.belongsTo(User);
+User.hasOne(profile_model_1.default);
+profile_model_1.default.belongsTo(User);
+User.hasOne(cart_model_1.default);
+cart_model_1.default.belongsTo(User);
 exports.default = User;

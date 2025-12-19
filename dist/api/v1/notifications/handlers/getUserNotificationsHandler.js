@@ -10,7 +10,7 @@ const notification_model_1 = __importDefault(require("../models/notification.mod
 async function getUserNotificationsHandler(req, res, next) {
     try {
         const { page } = req.query;
-        const userId = req.params.id;
+        const userId = req.params.userId;
         const notificationCount = await notification_model_1.default.count({ col: "id" });
         const notifications = await notificaton_controller_1.NotificationService.getUserNotifications(userId, page);
         if (notifications !== null || undefined) {

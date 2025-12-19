@@ -16,10 +16,10 @@ async function getNotificationsHandler(req, res, next) {
             res.status(200).json({ status: "success", data: { notifications, notificationCount, read: (0, isNotificationRead_1.isNotificationsRead)(notifications) }, message: "Notifications found" });
         }
         else {
-            res.status(200).json({ status: "success", data: null, message: "No notification found" });
+            res.status(400).json({ status: "fail", data: null, message: "No notification found" });
         }
     }
     catch (error) {
-        res.status(500).json({ status: "failure", data: null, message: "Error: " + error });
+        res.status(500).json({ status: "fail", data: null, message: "Error: " + error });
     }
 }

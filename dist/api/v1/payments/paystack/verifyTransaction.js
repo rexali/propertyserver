@@ -16,7 +16,7 @@ const verifyTransaction = async (req, res) => {
                 'Authorization': 'Bearer ' + process.env.PAYSTACK_SECRET
             }
         });
-        res.status(200).json({ status: "success", data: data.data.success, message: "Verified" });
+        res.status(200).json({ status: "success", data, message: "Verified" });
     }
     catch (error) {
         console.warn(error);

@@ -1,0 +1,24 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const createCartHandler_1 = require("../handlers/createCartHandler");
+const removeCartHandler_1 = require("../handlers/removeCartHandler");
+const getUserCartsHandler_1 = require("../handlers/getUserCartsHandler");
+const getAllCartsHandler_1 = require("../handlers/getAllCartsHandler");
+const clearCartsHandler_1 = require("../handlers/clearCartsHandler");
+const getProviderUsersCarts_1 = require("../handlers/getProviderUsersCarts");
+const createCartsHandler_1 = require("../handlers/createCartsHandler");
+const isExistingCartHandler_1 = require("../handlers/isExistingCartHandler");
+const cartRouter = express_1.default.Router();
+cartRouter.post("/", createCartHandler_1.createCartHandler);
+cartRouter.post("/many", createCartsHandler_1.createCartsHandler);
+cartRouter.delete("/:cartId/users/:userId", removeCartHandler_1.removeCartHandler);
+cartRouter.get("/users/:userId", getUserCartsHandler_1.getUserCartsHandler);
+cartRouter.get("/", getAllCartsHandler_1.getAllCartsHandler);
+cartRouter.delete("/users/:userId", clearCartsHandler_1.clearCartsHandler);
+cartRouter.get("/providers/:userId", getProviderUsersCarts_1.getProviderUsersCartsHandler);
+cartRouter.get("/users/:userId/property/:propertyId", isExistingCartHandler_1.isExistingCartHandler);
+exports.default = cartRouter;

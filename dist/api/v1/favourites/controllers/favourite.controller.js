@@ -3,30 +3,80 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.FavoriteService = void 0;
+exports.FavouriteService = void 0;
 const constants_1 = require("../../../../constants/constants");
-const hostel_model_1 = __importDefault(require("../../hostels/models/hostel.model"));
-const room_model_1 = __importDefault(require("../../rooms/models/room.model"));
-const favorite_model_1 = __importDefault(require("../models/favorite.model"));
-class FavoriteService {
-    constructor(favorite) {
-        this.favorite = favorite;
+const user_model_1 = __importDefault(require("../../auth/models/user.model"));
+const property_model_1 = __importDefault(require("../../properties/models/property.model"));
+const favourite_model_1 = __importDefault(require("../models/favourite.model"));
+class FavouriteService {
+    constructor(cart) {
+        this.cart = cart;
     }
-    static async getFavorites(userId, page = 1) {
+    static async getFavourites(userId, page = 1) {
         try {
             const offset = (page - 1) * constants_1.limit;
-            return await favorite_model_1.default.findAll({
+            return await favourite_model_1.default.findAll({
+                limit: constants_1.limit,
+                offset,
+                where: {
+                    UserId: userId
+                },
+                include: [
+                    {
+                        model: property_model_1.default,
+                        required: false
+                    },
+                    {
+                        model: user_model_1.default,
+                        attributes: ['username'],
+                        required: false
+                    }
+                ]
+            });
+        }
+        catch (error) {
+            console.warn(error);
+        }
+    }
+    static async getAllFavourites(page = 1) {
+        try {
+            const offset = (page - 1) * constants_1.limit;
+            return await favourite_model_1.default.findAll({
+                limit: constants_1.limit,
+                offset,
+                include: [
+                    {
+                        model: property_model_1.default,
+                        required: false
+                    },
+                    {
+                        model: user_model_1.default,
+                        attributes: ['username'],
+                        required: false
+                    }
+                ]
+            });
+        }
+        catch (error) {
+            console.warn(error);
+        }
+    }
+    static async getUserFavourites(userId, page = 1) {
+        try {
+            const offset = (page - 1) * constants_1.limit;
+            return await favourite_model_1.default.findAll({
                 limit: constants_1.limit,
                 offset,
                 where: {
                     UserId: userId
                 },
                 include: [{
-                        model: room_model_1.default,
+                        model: property_model_1.default,
                         required: false,
                         include: [
                             {
-                                model: hostel_model_1.default,
+                                model: user_model_1.default,
+                                attributes: ['username'],
                                 required: false
                             }
                         ]
@@ -37,18 +87,23 @@ class FavoriteService {
             console.warn(error);
         }
     }
-    static async getAllFavorites(page = 1) {
+    static async getProviderUsersFavourites(userId, page = 1) {
         try {
+            console.log(userId);
             const offset = (page - 1) * constants_1.limit;
-            return await favorite_model_1.default.findAll({
+            return await favourite_model_1.default.findAndCountAll({
                 limit: constants_1.limit,
                 offset,
                 include: [{
-                        model: room_model_1.default,
-                        required: false,
+                        model: property_model_1.default,
+                        required: true,
+                        where: {
+                            UserId: userId
+                        },
                         include: [
                             {
-                                model: hostel_model_1.default,
+                                model: user_model_1.default,
+                                attributes: ['username'],
                                 required: false
                             }
                         ]
@@ -59,54 +114,37 @@ class FavoriteService {
             console.warn(error);
         }
     }
-    static async getUserFavorites(userId, page = 1) {
+    async createFavourite() {
         try {
-            const offset = (page - 1) * constants_1.limit;
-            return await favorite_model_1.default.findAll({
-                limit: constants_1.limit,
-                offset,
-                where: {
-                    UserId: userId
-                },
-                include: [{
-                        model: room_model_1.default,
-                        required: false,
-                        include: [
-                            {
-                                model: hostel_model_1.default,
-                                required: false
-                            }
-                        ]
-                    }]
-            });
+            return await favourite_model_1.default.create({ ...this.cart });
         }
         catch (error) {
             console.warn(error);
         }
     }
-    async createFavorite() {
+    static async createFavourites(carts) {
         try {
-            return await favorite_model_1.default.create({ ...this.favorite });
+            return await favourite_model_1.default.bulkCreate([...carts]);
         }
         catch (error) {
             console.warn(error);
         }
     }
-    static async removeFavorite(id, UserId) {
+    static async removeFavourite(id, UserId) {
         try {
-            return await favorite_model_1.default.destroy({ where: { id, UserId } });
+            return await favourite_model_1.default.destroy({ where: { id, UserId } });
         }
         catch (error) {
             console.warn(error);
         }
     }
-    static async clearFavorite(UserId) {
+    static async clearFavourites(UserId) {
         try {
-            return await favorite_model_1.default.destroy({ where: { UserId } });
+            return await favourite_model_1.default.destroy({ where: { UserId } });
         }
         catch (error) {
             console.warn(error);
         }
     }
 }
-exports.FavoriteService = FavoriteService;
+exports.FavouriteService = FavouriteService;

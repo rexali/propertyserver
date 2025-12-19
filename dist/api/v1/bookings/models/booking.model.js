@@ -10,13 +10,13 @@ Booking.init({
         primaryKey: true,
         autoIncrement: true
     },
-    // checkIn: {
-    //     type: DataTypes.DATE,
-    //     defaultValue: DataTypes.NOW
-    // },
-    // checkOut: {
-    //     type: DataTypes.DATE
-    // }
+    checkIn: {
+        type: sequelize_1.DataTypes.DATE,
+        // defaultValue: DataTypes.NOW
+    },
+    checkOut: {
+        type: sequelize_1.DataTypes.DATE
+    },
     totalPrice: {
         type: sequelize_1.DataTypes.INTEGER,
         defaultValue: 0

@@ -1,10 +1,6 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 const sequelize_1 = require("sequelize");
-const user_model_1 = __importDefault(require("../../auth/models/user.model"));
 const config_1 = require("../../../../config");
 class Profile extends sequelize_1.Model {
 }
@@ -18,7 +14,19 @@ Profile.init({
     name: {
         type: sequelize_1.DataTypes.STRING
     },
+    bio: {
+        type: sequelize_1.DataTypes.STRING
+    },
+    certificates: {
+        type: sequelize_1.DataTypes.STRING
+    },
+    UserId: {
+        type: sequelize_1.DataTypes.INTEGER,
+    },
     image: {
+        type: sequelize_1.DataTypes.STRING
+    },
+    document: {
         type: sequelize_1.DataTypes.STRING
     },
     phone: {
@@ -42,5 +50,4 @@ Profile.init({
     createdAt: sequelize_1.DataTypes.DATE,
     updatedAt: sequelize_1.DataTypes.DATE,
 }, { sequelize: config_1.sequelize, tableName: "Profile" });
-Profile.belongsTo(user_model_1.default);
 exports.default = Profile;

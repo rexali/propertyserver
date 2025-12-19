@@ -17,6 +17,12 @@ Message.init({
     content: {
         type: sequelize_1.DataTypes.STRING
     },
+    PropertyId: {
+        type: sequelize_1.DataTypes.INTEGER
+    },
+    UserId: {
+        type: sequelize_1.DataTypes.INTEGER
+    },
     fullName: {
         type: sequelize_1.DataTypes.STRING
     },

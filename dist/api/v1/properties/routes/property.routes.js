@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const createPropertyHandler_1 = require("../handlers/createPropertyHandler");
+const getPropertiesHandler_1 = require("../handlers/getPropertiesHandler");
+const getPropertyHandler_1 = require("../handlers/getPropertyHandler");
+const updatePropertyHandler_1 = require("../handlers/updatePropertyHandler");
+const removePropertyHandler_1 = require("../handlers/removePropertyHandler");
+const getUserPropertiesHandler_1 = require("../handlers/getUserPropertiesHandler");
+const propertyRouter = express_1.default.Router();
+propertyRouter.post("/", createPropertyHandler_1.createPropertyHandler);
+propertyRouter.get("/", getPropertiesHandler_1.getPropertiesHandler);
+propertyRouter.get("/users/:userId", getUserPropertiesHandler_1.getUserPropertiesHandler);
+propertyRouter.get("/:id", getPropertyHandler_1.getPropertyHandler);
+propertyRouter.patch("/:id", updatePropertyHandler_1.updatePropertyHandler);
+propertyRouter.delete("/:id", removePropertyHandler_1.removePropertyHandler);
+exports.default = propertyRouter;

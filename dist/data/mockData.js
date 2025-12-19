@@ -1,5 +1,4 @@
 "use strict";
-// import { Room, User, Booking, Message, Notification } from '../types';
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.mockNotifications = exports.mockMessages = exports.mockBookings = exports.mockUsers = exports.mockRooms = void 0;
 exports.mockRooms = [

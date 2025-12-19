@@ -1,6 +1,3 @@
-// import { Room, User, Booking, Message, Notification } from '../types';
-
-import Room from "../api/v1/rooms/models/room.model";
 
 export const mockRooms = [
   {

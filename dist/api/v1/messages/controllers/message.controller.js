@@ -4,8 +4,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MessageService = void 0;
-const sequelize_1 = require("sequelize");
 const message_model_1 = __importDefault(require("../models/message.model"));
+const property_model_1 = __importDefault(require("../../properties/models/property.model"));
+const user_model_1 = __importDefault(require("../../auth/models/user.model"));
+const constants_1 = require("../../../../constants/constants");
 class MessageService {
     constructor(data) {
         this.data = data;
@@ -28,7 +30,20 @@ class MessageService {
         try {
             return await message_model_1.default.findAll({
                 limit,
-                offset
+                offset,
+                include: [
+                    {
+                        model: user_model_1.default,
+                        required: false,
+                        attributes: ['id', 'username']
+                    },
+                    {
+                        model: property_model_1.default,
+                        required: false,
+                        attributes: ['id']
+                    }
+                ],
+                order: [['createdAt', 'DESC']]
             });
         }
         catch (error) {
@@ -36,19 +51,66 @@ class MessageService {
         }
     }
     static async getUserMessages(userId, page = 1) {
-        const limit = 10;
-        const offset = (page - 1) * limit;
+        const offset = (page - 1) * constants_1.limit;
         try {
             return await message_model_1.default.findAll({
-                limit,
+                limit: constants_1.limit,
                 offset,
                 where: {
-                    [sequelize_1.Op.or]: {
-                        recipientId: userId,
-                        senderId: userId
-                    }
+                    recipientId: userId,
+                    // senderId: userId
+                },
+                include: {
+                    model: user_model_1.default,
+                    required: false,
+                    attributes: ['id', 'username']
                 }
             });
+        }
+        catch (error) {
+            console.warn(error);
+        }
+    }
+    static async getUserProviderMessages(userId, page = 1) {
+        const offset = (page - 1) * constants_1.limit;
+        try {
+            let recipientMessages = await message_model_1.default.findAll({
+                limit: constants_1.limit,
+                offset,
+                where: {
+                    recipientId: userId,
+                    // senderId: userId
+                },
+                include: {
+                    model: user_model_1.default,
+                    required: false,
+                    attributes: ['id', 'username']
+                }
+            });
+            let providerMessages = await message_model_1.default.findAll({
+                limit: constants_1.limit,
+                offset,
+                include: [
+                    {
+                        model: property_model_1.default,
+                        required: true,
+                        attributes: ['id'],
+                        where: {
+                            UserId: userId
+                        }
+                    },
+                    {
+                        model: user_model_1.default,
+                        required: false,
+                        attributes: ['id', 'username']
+                    }
+                ],
+            });
+            let _recipientMessages = recipientMessages.map(m => m.get({ plain: true }));
+            let _providerMessages = providerMessages.map(m => m.get({ plain: true }));
+            let combinedMessages = _recipientMessages.concat(_providerMessages);
+            //    return unique ones
+            return Array.from(new Set(combinedMessages.map(cm => JSON.stringify(cm)))).map(r => JSON.parse(r));
         }
         catch (error) {
             console.warn(error);

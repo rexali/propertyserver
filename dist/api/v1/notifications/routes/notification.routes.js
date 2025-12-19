@@ -9,9 +9,11 @@ const createNotificationHandler_1 = require("../handlers/createNotificationHandl
 const removeNotificationHandler_1 = require("../handlers/removeNotificationHandler");
 const updateNoticationHandler_1 = require("../handlers/updateNoticationHandler");
 const getUserNotificationsHandler_1 = require("../handlers/getUserNotificationsHandler");
+const getNotificationHandler_1 = require("../handlers/getNotificationHandler");
 const notificationRouter = express_1.default.Router();
 notificationRouter.get("/", getNotificationsHandler_1.getNotificationsHandler);
-notificationRouter.get("/:id", getUserNotificationsHandler_1.getUserNotificationsHandler);
+notificationRouter.get("/:id", getNotificationHandler_1.getNotificationHandler);
+notificationRouter.get("/users/:userId", getUserNotificationsHandler_1.getUserNotificationsHandler);
 notificationRouter.post("/", createNotificationHandler_1.createNotificationHandler);
 notificationRouter.delete("/:id", removeNotificationHandler_1.removeNotificationHandler);
 notificationRouter.patch("/:id", updateNoticationHandler_1.updateNotificationHandler);

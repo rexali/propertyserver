@@ -21,7 +21,7 @@ authRouter.get("/users",
 // verifyCsrfProtection,
 getAllUsersHandler_1.getAllUsersHandler);
 // remove user account
-authRouter.delete("/remove", 
+authRouter.delete("/remove/:id", 
 // verifyCsrfProtection,
 removeUserHandler_1.removeUserHandler);
 // registration route

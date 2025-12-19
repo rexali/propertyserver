@@ -11,7 +11,7 @@ Review.init({
         primaryKey: true,
         autoIncrement: true
     },
-    RoomId: {
+    PropertyId: {
         type: sequelize_1.DataTypes.INTEGER
     },
     content: {
