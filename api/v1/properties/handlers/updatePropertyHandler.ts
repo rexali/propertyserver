@@ -23,14 +23,14 @@ export async function updatePropertyHandler(req: Request, res: Response, next: N
             let images, avatar;
 
             let _images = filterFilesByName(files, "photos");
-            let _avatar = filterFilesByName(files, "avatar")[0];
+            let _avatar = filterFilesByName(files, "avatar")[0] ?? undefined;
 
             if (_images?.length) {
                 images = _images
             } else {
                 let property = await Property.findByPk(id);
                 images = property?.images;
-            }            
+            }
             if (_avatar) {
                 avatar = _avatar
             } else {
@@ -63,7 +63,9 @@ export async function updatePropertyHandler(req: Request, res: Response, next: N
                 res.status(400).json({ status: "fail", data: null, message: "No property updated" })
             }
         } catch (error: any) {
-            res.status(500).json({ status: "fail", data: null, message: "Error: " + error.message })
+            console.log(error);
+            res.status(500).json({ status: "fail", data: null, message: "Error: " + error.message });
+            
         }
     });
 

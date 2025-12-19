@@ -35,12 +35,22 @@ export type PropertyType = {
     state: string;
     country: string;
     coordinates?: { lat: number, lng: number };
-    createdAt?: Date,
-    updatedAt?: Date
+    sku?:string;
+    availability:boolean;
+    createdAt?: Date;
+    updatedAt?: Date;
 }
 
 export interface Terms {
-    location?: string,
-    type?:string
-    page?: number
+    location?: string;
+    localGovt?: string;
+    state?: string;
+    type?: string;
+    propertyType:string;
+    page?: number;
+    bedrooms?: number;
+    bathrooms?: number;
+    minPrice?: number;
+    maxPrice?: number;
+    sortBy?: 'newest' | 'price-low' | 'price-high' | 'oldest'
 }

@@ -39,7 +39,10 @@ export class NotificationService {
             const offset = (page - 1) * limit;
             return await Notification.findAll({
                 limit,
-                offset
+                offset,
+                where: {
+                    UserId: userId
+                }
             });
         } catch (error) {
             console.warn(error);

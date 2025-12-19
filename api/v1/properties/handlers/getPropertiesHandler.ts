@@ -5,8 +5,8 @@ import Property from "../models/property.model";
 
 export async function getPropertiesHandler(req: Request, res: Response, next: NextFunction) {
     try {
-        const { page } = req.query as unknown as { page: number };
-        const properties = await PropertyController.getProperties(page);
+        const { page } = req.query;
+        const properties = await PropertyController.getProperties(page as unknown as number);
         const propertyCount = await Property.count({col:"id"});
         if (properties !== null) {
             res.status(200).json({ status: "success", data: { properties, propertyCount }, message: "Property found" })

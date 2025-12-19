@@ -3,6 +3,11 @@ import { sequelize } from "../../../../config";
 import Federation from "./federation.model";
 import Review from "../../reviews/model/review.model";
 import Property from "../../properties/models/property.model";
+import Message from "../../messages/models/message.model";
+import Notification from "../../notifications/models/notification.model";
+import Booking from "../../bookings/models/booking.model";
+import Profile from "../../profiles/models/profile.model";
+import Cart from "../../carts/models/cart.model";
 
 class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
 
@@ -55,12 +60,27 @@ User.init({
 );
 
 User.hasMany(Federation);
-Federation.belongsTo(User);
+Federation.belongsTo(User)
 
 User.hasMany(Property);
 Property.belongsTo(User);
 
 User.hasMany(Review);
 Review.belongsTo(User);
+
+User.hasMany(Message);
+Message.belongsTo(User);
+
+User.hasMany(Notification);
+Notification.belongsTo(User)
+
+User.hasMany(Booking);
+Booking.belongsTo(User);
+
+User.hasOne(Profile);
+Profile.belongsTo(User);
+
+User.hasOne(Cart);
+Cart.belongsTo(User);
 
 export default User;

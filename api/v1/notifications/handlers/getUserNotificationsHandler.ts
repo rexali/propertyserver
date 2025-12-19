@@ -8,7 +8,7 @@ import Notification from "../models/notification.model";
 export async function getUserNotificationsHandler(req: Request, res: Response, next: NextFunction) {
     try {
         const { page } = req.query as unknown as { page: number };
-        const userId = req.params.id as unknown as number;
+        const userId = req.params.userId as unknown as number;
         const notificationCount = await Notification.count({ col: "id" });
         const notifications = await NotificationService.getUserNotifications(userId, page) as unknown as Array<NotificationType>;
         if (notifications !== null || undefined) {

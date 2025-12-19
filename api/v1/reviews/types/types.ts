@@ -1,6 +1,6 @@
 export interface Review {
      id?: number;
-     RoomId:number;
+     PropertyId:number;
      UserId: number;
      content: string;
      rating: number;

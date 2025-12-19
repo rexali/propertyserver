@@ -1,4 +1,5 @@
-export interface FavoriteType {
-    PropertyId: number
-    UserId: number
+export interface FavouriteType {
+    id?:number
+    PropertyId: number;
+    UserId: number;
 }

@@ -22,7 +22,7 @@ authRouter.get(
 );
 // remove user account
 authRouter.delete(
-    "/remove",
+    "/remove/:id",
     // verifyCsrfProtection,
     removeUserHandler
 );

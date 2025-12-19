@@ -6,9 +6,9 @@ import { ProfileType } from "../types/types";
 export class ProfileService {
 
     // private id: number;
-    private data: ProfileType;
+    private data: any;
 
-    constructor(data: ProfileType) {
+    constructor(data: any) {
         // this.id = id;
         this.data = data
     }
@@ -48,9 +48,9 @@ export class ProfileService {
 
     }
 
-   static async createProfile(data:ProfileType) {
+   static async createProfile(profileData:any) {
         try {
-            return await Profile.create(data);
+            return await Profile.create(profileData);
         } catch (error) {
             console.warn(error);
         }

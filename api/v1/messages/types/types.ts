@@ -5,6 +5,8 @@ type MessageType = {
     recipientId: number,
     senderId: number,
     read: boolean,
+    UserId?:number,
+    PropertyId?:number;
     fullName?: string
     phone?: string
     email?: string

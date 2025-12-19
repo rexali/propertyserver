@@ -1,3 +1,7 @@
+import { limit } from "../../../../constants/constants";
+import User from "../../auth/models/user.model";
+import Profile from "../../profiles/models/profile.model";
+import Property from "../../properties/models/property.model";
 import Review from "../model/review.model";
 import { Review as ReviewType } from "../types/types";
 
@@ -28,7 +32,60 @@ export class ReviewController {
         try {
             return await Review.findAll({
                 limit,
-                offset
+                offset,
+                include: [
+                    {
+                        model: User,
+                        attributes: ['username'],
+                        required: false,
+                        include: [
+                            {
+                                model: Profile,
+                                attributes: ['name'],
+                                required: false
+                            }
+                        ]
+                    }
+                ]
+            });
+        } catch (error) {
+            console.warn(error);
+        }
+
+    }
+
+
+    static async getUserReviews(userId: any, page: number = 1) {
+
+        const limit = 10;
+        const offset = (page - 1);
+        console.log('page 2', page);
+
+        try {
+            return await Review.findAndCountAll({
+                limit,
+                offset,
+                include: [
+                    {
+                        model: Property,
+                        required: true,
+                        where: {
+                            UserId: userId
+                        }
+                    },
+                    {
+                        model: User,
+                        attributes: ['username'],
+                        required: false,
+                        include: [
+                            {
+                                model: Profile,
+                                attributes: ['name'],
+                                required: false
+                            }
+                        ]
+                    }
+                ]
             });
         } catch (error) {
             console.warn(error);

@@ -6,9 +6,9 @@ import { sendMail } from "../../../../utils/sendMail";
 
 export async function createMessageHandler(req: Request, res: Response, next: NextFunction) {
     try {
-        const data = req.body as MessageType;
+        const data = req.body;
         const mesaageService = new MessageService(data);
-        const message = await mesaageService.createMessage() as unknown as MessageType;
+        const message = await mesaageService.createMessage();
         if (message !== null || undefined) {
             // if (await sendMail(
             //     message.recipient,
@@ -24,7 +24,7 @@ export async function createMessageHandler(req: Request, res: Response, next: Ne
         } else {
             res.status(400).json({ status: "fail", data: null, message: "No message sent" })
         }
-    } catch (error) {
-        res.status(500).json({ status: "failure", data: null, message: "Error: " + error })
+    } catch (error:any) {
+        res.status(500).json({ status: "fail", data: null, message: "Error: " + error?.message })
     }
 }

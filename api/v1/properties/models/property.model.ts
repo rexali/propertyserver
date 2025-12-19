@@ -9,6 +9,10 @@ import {
 
 import { sequelize } from "../../../../config";
 import { Agent, Coordinate } from "../types/types";
+import Message from "../../messages/models/message.model";
+import Review from "../../reviews/model/review.model";
+import Booking from "../../bookings/models/booking.model";
+import Cart from "../../carts/models/cart.model";
 
 
 class Property extends Model<InferAttributes<Property>, InferCreationAttributes<Property>> {
@@ -27,16 +31,18 @@ class Property extends Model<InferAttributes<Property>, InferCreationAttributes<
     declare agent: Agent;
     declare isSponsored: boolean;
     declare isFeatured: boolean;
+    declare availability: boolean;
     declare UserId: ForeignKey<number>;
     declare coordinates: CreationOptional<Coordinate>;
     declare address: string;
     declare localGovt: string;
     declare state: string;
     declare country: string;
+    declare sku: CreationOptional<string>;
     declare createdAt: CreationOptional<Date>;
     declare updatedAt: CreationOptional<Date>;
 }
-// define model
+// define model SKU-1762540050970-623445935
 Property.init({
     id: {
         type: DataTypes.INTEGER,
@@ -45,6 +51,10 @@ Property.init({
     },
     title: {
         type: DataTypes.STRING
+    },
+    sku: {
+        type: DataTypes.STRING,
+        defaultValue: "SKU-" + Date.now() + '-' + Math.round(Math.random() * 1E9)
     },
     price: {
         type: DataTypes.INTEGER
@@ -77,19 +87,23 @@ Property.init({
         type: DataTypes.ARRAY(DataTypes.STRING)
     },
     agent: {
-        type: DataTypes.JSON
+        type: DataTypes.JSON,
     },
     isFeatured: {
         type: DataTypes.BOOLEAN
+    },
+    availability: {
+        type: DataTypes.BOOLEAN,
+        defaultValue:false
     },
     isSponsored: {
         type: DataTypes.BOOLEAN
     },
     coordinates: {
-        type: DataTypes.JSON
+        type: DataTypes.JSON,
     },
     createdAt: DataTypes.DATE,
-    
+
     updatedAt: DataTypes.DATE,
     address: {
         type: DataTypes.STRING
@@ -104,6 +118,16 @@ Property.init({
         type: DataTypes.STRING
     }
 }, { sequelize, tableName: "Property" });
+
+Property.hasMany(Message);
+Message.belongsTo(Property);
+
+Property.hasMany(Review);
+Review.belongsTo(Property);
+
+Property.hasMany(Booking);
+Booking.belongsTo(Property);
+
 
 
 export default Property;

@@ -7,8 +7,8 @@ import { NotificationType } from "../types/types";
 export async function updateNotificationHandler(req: Request, res: Response, next: NextFunction) {
     try {
         const id = req.params.id as unknown as number;
-        const data = req.body as NotificationType;
-        const notificationService = new NotificationService({...data,id});
+        const data = req.body as any;
+        const notificationService = new NotificationService({ ...data, id });
         const notification = await notificationService.updateNotification();
         if (notification !== null || undefined) {
             res.status(200).json({ status: "success", data: { notification }, message: "Notification created" })

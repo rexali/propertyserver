@@ -2,10 +2,11 @@ import { CreationOptional, DataTypes, ForeignKey, InferAttributes, InferCreation
 
 import { sequelize } from "../../../../config";
 import User from "../../auth/models/user.model";
+import Property from "../../properties/models/property.model";
 
 class Review extends Model<InferAttributes<Review>, InferCreationAttributes<Review>> {
     declare id: CreationOptional<number>;
-    declare RoomId: ForeignKey<number>;
+    declare PropertyId: ForeignKey<number>;
     declare UserId: ForeignKey<number>;
     declare content: string;
     declare rating: number;
@@ -19,7 +20,7 @@ Review.init({
         primaryKey: true,
         autoIncrement: true
     },
-    RoomId: {
+    PropertyId: {
         type: DataTypes.INTEGER
     },
     content: {

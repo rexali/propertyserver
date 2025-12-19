@@ -5,22 +5,21 @@ import {sequelize } from "../../../../config";
 import Property from "../../properties/models/property.model";
 
 
-class Favorite extends Model<InferAttributes<Favorite>, InferCreationAttributes<Favorite>> {
+class Cart extends Model<InferAttributes<Cart>, InferCreationAttributes<Cart>> {
     declare id: CreationOptional<number>;
     declare PropertyId: ForeignKey<number>;
     declare UserId: ForeignKey<number>;
 }
 // define model
-Favorite.init({
+Cart.init({
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true
     }
-}, { sequelize, tableName: "Favorites" });
+}, { sequelize, tableName: "Cart" });
 
-Favorite.belongsTo(User);
-Favorite.belongsTo(Property);
+Cart.belongsTo(Property);
 
-export default Favorite;
+export default Cart;
 

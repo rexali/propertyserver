@@ -33,6 +33,7 @@ const config = {
         properties: '/api/v1/properties',
         rooms: '/api/v1/rooms',
         favourites: '/api/v1/favourites',
+        carts: '/api/v1/carts',
         messages: '/api/v1/messages',
         notifications: '/api/v1/notifications',
         bookings: '/api/v1/bookings',
@@ -42,6 +43,7 @@ const config = {
         search: '/search',
         paystack_transaction_url: "/api/v1/get_transaction_url",
         paystack_verify_transaction: "/api/v1/verify_transaction",
+        paystack_verify_wc_webhook: "/api/v1/webhook",
     },
 }
 

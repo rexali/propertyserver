@@ -1,8 +1,8 @@
-import { Op } from "sequelize";
-// import Property from "../../rooms/models/room.model";
 import Property from "../models/property.model";
-import { Terms } from "../types/types";
 import User from "../../auth/models/user.model";
+import { limit } from "../../../../constants/constants";
+import Review from "../../reviews/model/review.model";
+import Profile from "../../profiles/models/profile.model";
 
 export class PropertyController {
 
@@ -20,7 +20,7 @@ export class PropertyController {
         }
     };
 
-    async updateProperty(id:number) {
+    async updateProperty(id: number) {
         try {
             return await Property.update({ ...this.data }, { where: { id } })
         } catch (error) {
@@ -38,14 +38,53 @@ export class PropertyController {
 
     static async getProperties(page: number = 1) {
         try {
-            const offset = (page - 1) * 10;
+            const offset = (page - 1) * limit;
             return await Property.findAll({
-                limit: 10,
+                limit,
                 offset,
-                include: {
+                include: [{
                     model: User,
+                    required: false,
                     attributes: ["id", "username", "role"]
                 },
+                {
+                    model: Review,
+                    required: false
+                }
+                ],
+
+            });
+        } catch (error) {
+            console.warn(error);
+        }
+    };
+
+
+    static async getUserProperties(userId: any, page: number = 1) {
+        try {
+            const offset = (page - 1) * limit;
+            return await Property.findAndCountAll({
+                limit,
+                offset,
+                where: {
+                    UserId: userId
+                },
+                include: [{
+                    model: User,
+                    required: false,
+                    attributes: ["id", "username", "role"],
+                    include: [
+                        {
+                            model: Profile,
+                            required: false,
+                        }
+                    ]
+                },
+                {
+                    model: Review,
+                    required: false
+                }
+                ],
 
             });
         } catch (error) {
@@ -60,8 +99,34 @@ export class PropertyController {
                 include: [
                     {
                         model: User,
-                        attributes: ["id", "username", "role"]
+                        required: false,
+                        attributes: ["id", "username", "role"],
+                        include: [
+                            {
+                                model: Profile,
+                                required: false,
+                                attributes: ['name']
+                            }
+                        ]
                     },
+                    {
+                        model: Review,
+                        required: false,
+                        include: [
+                            {
+                                model: User,
+                                required: false,
+                                attributes: ['username'],
+                                include: [
+                                    {
+                                        model: Profile,
+                                        required: false,
+                                        attributes: ['name'],
+                                    }
+                                ]
+                            }
+                        ]
+                    }
                 ],
             })
         } catch (error) {
@@ -69,44 +134,4 @@ export class PropertyController {
         }
     };
 
-    static async getPropertyRooms(id: number, page: number = 1) {
-        try {
-            const offset = (page - 1) * 10;
-            return await Property.findAll({
-                limit: 10,
-                offset,
-                where: { id: id },
-                include: [
-                    {
-                        model: User,
-                        attributes: ["id", "username", "role"]
-                    },
-                    {
-                        model: Property,
-                    }
-                ],
-
-            })
-        } catch (error) {
-            console.warn(error);
-        }
-    };
-
-    static async searchProperties(terms: Terms, page: number = 1) {
-        const offset = (page - 1) * 10;
-        try {
-            return await Property.findAll({
-                limit: 10,
-                offset,
-                where: {
-                    location: {
-                        [Op.like]: `${terms.location}%`,
-                    }
-                },
-                include: Property
-            });
-        } catch (error) {
-            console.warn(error);
-        }
-    };
 }

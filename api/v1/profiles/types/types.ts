@@ -3,6 +3,9 @@ type ProfileType = {
     name?: string;
     dateOfBirth?: Date;
     image?: string;
+    certificates?:string;
+    bio?:string
+    document?: string;
     phone?: string;
     address?: string;
     localGovt?: string;

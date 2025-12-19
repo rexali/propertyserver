@@ -1,4 +1,4 @@
-import { CreationOptional, DataTypes, InferAttributes, InferCreationAttributes, Model } from "sequelize";
+import { CreationOptional, DataTypes, ForeignKey, InferAttributes, InferCreationAttributes, Model } from "sequelize";
 
 import { sequelize } from "../../../../config";
 
@@ -9,6 +9,8 @@ class Message extends Model<InferAttributes<Message>, InferCreationAttributes<Me
     declare recipientId: number
     declare senderId: number;
     declare read: boolean;
+    declare PropertyId: ForeignKey<number | undefined>;
+    declare UserId: ForeignKey<number | undefined>;
     declare fullName: CreationOptional<string>
     declare phone: CreationOptional<string>
     declare email: CreationOptional<string>
@@ -23,24 +25,32 @@ Message.init({
         primaryKey: true,
         autoIncrement: true
     },
+
     subject: {
         type: DataTypes.STRING
     },
     content: {
         type: DataTypes.STRING
     },
+    PropertyId: {
+        type: DataTypes.INTEGER
+    },
+    UserId: {
+        type: DataTypes.INTEGER
+    },
     fullName: {
         type: DataTypes.STRING
     },
-     email: {
+    email: {
         type: DataTypes.STRING
     },
-     inquiryType: {
+    inquiryType: {
         type: DataTypes.STRING
     },
-     phone: {
+    phone: {
         type: DataTypes.STRING
     },
+
     recipientId: {
         type: DataTypes.INTEGER
     }

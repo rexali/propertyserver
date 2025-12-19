@@ -14,13 +14,18 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import passport from "./api/v1/auth/passport.config";
 import profileRouter from "./api/v1/profiles/routes/profile.routes";
-import favoriteRouter from "./api/v1/favourites/routes/favorite.routes";
 import messageRouter from "./api/v1/messages/routes/message.routes";
 import notificationRouter from "./api/v1/notifications/routes/notification.routes";
 import reviewRouter from "./api/v1/reviews/routes/review.routes";
 import { getTransactionUrl } from "./api/v1/payments/paystack/getTransactionURL";
 import { verifyTransaction } from "./api/v1/payments/paystack/verifyTransaction";
 import propertyRouter from "./api/v1/properties/routes/property.routes";
+import { searchByLocationAndTypeHandler } from "./api/v1/properties/handlers/searchByLocationAndTypeHandler";
+import { getWebhookData } from "./api/v1/payments/paystack/getWebhookData";
+import bookingRouter from "./api/v1/bookings/routes/booking.routes";
+import { scheduleEmailJob, scheduleEmailRecurrenceJob } from "./utils/schedulejob";
+import favouriteRouter from "./api/v1/favourites/routes/favourite.routes";
+import cartRouter from "./api/v1/carts/routes/cart.routes";
 
 declare module 'express-session' {
   interface SessionData {
@@ -91,23 +96,20 @@ app.use(function (req: Request, res: Response, next: NextFunction) {
 
 // test connection and synchronise to database
 ((async () => {
+  // await scheduleEmailJob();
+  // await scheduleEmailRecurrenceJob();
+
   sequelize.authenticate().then(() => {
     console.log("connected with database successfully");
   }).catch((error: any) => {
     console.error("Unable to connect with database: " + error);
   });
 
-  sequelize.sync({ force: false }).then(() => {
+  sequelize.sync({ alter: true, force: false }).then(() => {
     console.log("database synced successfully");
   }).catch((error: any) => {
     console.error("Unable to sync with database: " + error);
   })
-
-  // sequelize.sync({ alter: true }).then(() => {
-  //   console.log("database synced successfully");
-  // }).catch((error: any) => {
-  //   console.error("Unable to sync with database: " + error);
-  // })
 
 }))();
 
@@ -118,7 +120,9 @@ app.use(config.routes.profiles, profileRouter);
 // hostels routes
 app.use(config.routes.properties, propertyRouter);
 // favourites routes
-app.use(config.routes.favourites, favoriteRouter);
+app.use(config.routes.favourites, favouriteRouter);
+// carts routes
+app.use(config.routes.carts, cartRouter);
 // messages routes
 app.use(config.routes.messages, messageRouter);
 // Notification routes
@@ -133,10 +137,12 @@ app.use(config.routes.healthz, (req: Request, res: Response) => { res.send("I am
 app.get(config.routes.csrf, (req: Request, res: Response) => {
   // let XSRF_TOKEN = req.csrfToken();
   // res.cookie('_csrf', XSRF_TOKEN);
-  console.log(app.locals.token, 1);
-
-  res.json({ status: 'success', message: 'token generated', data: { _csrf: req.csrfToken() } });
+  // res.json({ status: 'success', message: 'token generated', data: { _csrf: XSRF_TOKEN } });
 });
+app.get(config.routes.search, searchByLocationAndTypeHandler);
+// booking routes
+app.use(config.routes.bookings, bookingRouter);
+
 
 // for Express of typical SPA
 // app.all("*", function name(req, res) {
@@ -148,17 +154,7 @@ app.get(config.routes.csrf, (req: Request, res: Response) => {
 // paystack routes
 app.use(config.routes.paystack_transaction_url, getTransactionUrl);
 app.use(config.routes.paystack_verify_transaction, verifyTransaction);
-
-// app.get(config.routes.home, (req: Request, res: Response) => {
-//   // res.cookie
-// res.clearCookie('token');
-//   res.render('index', {
-//     title: 'Index',
-//     cookie: JSON.stringify(req.cookies),
-//     session: JSON.stringify(req.session),
-//     signedCookie: JSON.stringify(req.signedCookies)
-//   });
-// });
+app.use(config.routes.paystack_verify_wc_webhook, getWebhookData);
 
 app.get(config.routes.login, (req: Request, res: Response) => {
   res.render('login', { title: 'Login', message: "req.flash('error')" });
